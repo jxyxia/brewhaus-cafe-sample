@@ -1,166 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-  @layer base {
-    :root {
-      --background: 0 0% 100%;
-      --foreground: 222.2 84% 4.9%;
-
-      --card: 0 0% 100%;
-      --card-foreground: 222.2 84% 4.9%;
-
-      --popover: 0 0% 100%;
-      --popover-foreground: 222.2 84% 4.9%;
-
-      --primary: 222.2 47.4% 11.2%;
-      --primary-foreground: 210 40% 98%;
-
-      --secondary: 210 40% 96.1%;
-      --secondary-foreground: 222.2 47.4% 11.2%;
-
-      --muted: 210 40% 96.1%;
-      --muted-foreground: 215.4 16.3% 46.9%;
-
-      --accent: 210 40% 96.1%;
-      --accent-foreground: 222.2 47.4% 11.2%;
-
-      --destructive: 0 84.2% 60.2%;
-      --destructive-foreground: 210 40% 98%;
-
-      --border: 214.3 31.8% 91.4%;
-      --input: 214.3 31.8% 91.4%;
-      --ring: 222.2 84% 4.9%;
-
-      --radius: 0.5rem;
-
-      --sidebar-background: 0 0% 98%;
-
-      --sidebar-foreground: 240 5.3% 26.1%;
-
-      --sidebar-primary: 240 5.9% 10%;
-
-      --sidebar-primary-foreground: 0 0% 98%;
-
-      --sidebar-accent: 240 4.8% 95.9%;
-
-      --sidebar-accent-foreground: 240 5.9% 10%;
-
-      --sidebar-border: 220 13% 91%;
-
-      --sidebar-ring: 217.2 91.2% 59.8%;
-    }
-
-    .dark {
-      --background: 222.2 84% 4.9%;
-      --foreground: 210 40% 98%;
-
-      --card: 222.2 84% 4.9%;
-      --card-foreground: 210 40% 98%;
-
-      --popover: 222.2 84% 4.9%;
-      --popover-foreground: 210 40% 98%;
-
-      --primary: 210 40% 98%;
-      --primary-foreground: 222.2 47.4% 11.2%;
-
-      --secondary: 217.2 32.6% 17.5%;
-      --secondary-foreground: 210 40% 98%;
-
-      --muted: 217.2 32.6% 17.5%;
-      --muted-foreground: 215 20.2% 65.1%;
-
-      --accent: 217.2 32.6% 17.5%;
-      --accent-foreground: 210 40% 98%;
-
-      --destructive: 0 62.8% 30.6%;
-      --destructive-foreground: 210 40% 98%;
-
-      --border: 217.2 32.6% 17.5%;
-      --input: 217.2 32.6% 17.5%;
-      --ring: 212.7 26.8% 83.9%;
-      --sidebar-background: 240 5.9% 10%;
-      --sidebar-foreground: 240 4.8% 95.9%;
-      --sidebar-primary: 224.3 76.3% 48%;
-      --sidebar-primary-foreground: 0 0% 100%;
-      --sidebar-accent: 240 3.7% 15.9%;
-      --sidebar-accent-foreground: 240 4.8% 95.9%;
-      --sidebar-border: 240 3.7% 15.9%;
-      --sidebar-ring: 217.2 91.2% 59.8%;
-    }
+@layer base {
+  * { border-color: hsl(214.3 31.8% 91.4%); }
+  body {
+    background-color: #FBF8F1;
+    color: #17130F;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-
-  @layer base {
-    * {
-      @apply border-border;
-    }
-    body {
-      @apply bg-background text-foreground;
-      font-family: 'DM Sans', sans-serif;
-    }
-  }
-
-/* Brew Haus Custom Styles */
-.font-cormorant { font-family: 'Cormorant Garamond', serif; }
-.font-playfair { font-family: 'Playfair Display', serif; }
-.font-dm-sans { font-family: 'DM Sans', sans-serif; }
-.font-dm-mono { font-family: 'DM Mono', monospace; }
-
-/* Smooth scroll */
-html { scroll-behavior: smooth; }
-
-/* Dot grid pattern */
-.dot-grid-bg {
-  background-image: radial-gradient(circle, rgba(44, 26, 14, 0.15) 1px, transparent 1px);
-  background-size: 20px 20px;
 }
 
-/* Map grid pattern */
-.map-grid-bg {
-  background-image: 
-    linear-gradient(rgba(196, 98, 45, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(196, 98, 45, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* ---------- Brew Haus redesign ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* printed-paper dots behind the hero */
+.halftone {
+  background-image: radial-gradient(rgba(23, 19, 15, 0.09) 1.1px, transparent 1.3px);
+  background-size: 16px 16px;
 }
 
-/* Fade up animation */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+/* chunky ink button with a hard offset shadow, like a sticker */
+.ink-btn {
+  border: 2px solid #17130F;
+  box-shadow: 4px 4px 0 #17130F;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .2s ease;
 }
-.fade-up { animation: fadeUp 0.65s ease-out forwards; }
-.fade-up-d1 { animation: fadeUp 0.65s ease-out 0.15s forwards; opacity: 0; }
-.fade-up-d2 { animation: fadeUp 0.65s ease-out 0.30s forwards; opacity: 0; }
-.fade-up-d3 { animation: fadeUp 0.65s ease-out 0.45s forwards; opacity: 0; }
-.fade-up-d4 { animation: fadeUp 0.65s ease-out 0.60s forwards; opacity: 0; }
+.ink-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #17130F; }
+.ink-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #17130F; }
 
-/* Gallery hover */
-.gallery-img-wrapper { overflow: hidden; position: relative; }
-.gallery-overlay { position: absolute; inset: 0; transition: opacity 0.4s ease; }
-.gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; transform: translateY(100%); transition: transform 0.4s ease-out; }
-.gallery-img-wrapper:hover .gallery-overlay { opacity: 0 !important; }
-.gallery-img-wrapper:hover .gallery-caption { transform: translateY(0); }
-
-/* Rubber stamp */
-.rubber-stamp {
-  border: 2px solid rgba(237, 224, 206, 0.5);
-  border-radius: 3px;
-  display: inline-block;
-  transform: rotate(-1.5deg);
+@keyframes bh-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.bh-marquee { animation: bh-marquee 38s linear infinite; }
+@keyframes bh-spin { to { transform: rotate(360deg); } }
+.bh-spin { animation: bh-spin 16s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bh-marquee, .bh-spin { animation: none; }
 }
 
-/* Noise texture */
-.noise-texture::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.4;
-}
-
-/* CTA button press */
-.btn-press:active { transform: scale(0.97); }
+/* polaroids swaying on the washing line */
+@keyframes bh-swing { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+.bh-swing { animation: bh-swing 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bh-swing { animation: none; } }

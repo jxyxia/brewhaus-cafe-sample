@@ -1,30 +1,42 @@
-# React + TypeScript + Vite
+# Brew Haus Café — website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A one-page site for **Brew Haus Café**, a neighbourhood café near Kabutar Khana in Dadar West, Mumbai.
+It's built as a playful 3D showcase: a toon-shaded street you can scroll into, a latte that builds itself,
+and a little 3D map of the neighbourhood.
 
-Currently, two official plugins are available:
+Live: https://brewhaus-cafe-sample.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What's on the page
 
-## Expanding the ESLint configuration
+| Section | What it does |
+| --- | --- |
+| Hero | 3D model of the café front. The pigeons scatter when you wave or tap at them. |
+| Walk inside | Scroll to walk through the door, past the mural wall to the brew bar. |
+| Signature latte | The Biscoff Velvet Latte builds itself as you scroll: espresso, milk, crushed Biscoff and spice. |
+| Menu | Category filter and tilting sticker cards for the café's 9 listed items. |
+| Gallery | Polaroids on two washing lines: drag them, or tap one to open a full-screen viewer. |
+| Rating | The café's Google rating, with links to read and leave reviews. |
+| Visit | Live open/closed badge (Mumbai time), address, call and directions, and a 3D mini-map. |
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+Visitors who prefer reduced motion, or whose browser has no WebGL, get photo versions of every 3D scene.
 
-- Configure the top-level `parserOptions` property like this:
+## Editing the content
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+Almost everything a café owner would change lives in `src/data/`:
+
+- `site.ts`: name, address, phone, hours, Google links and price range
+- `menu.ts`: menu items, prices, categories and photos
+- `gallery.ts`: gallery photos and captions
+
+Photos are in `public/images/`.
+
+## Running it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check, then build to dist/
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Built with Vite, React, TypeScript, Tailwind CSS, Framer Motion and three.js (React Three Fiber).
+Deployed on Vercel; `vercel.json` sends every route to the app so direct links work.

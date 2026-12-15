@@ -4,21 +4,12 @@ import react from "@vitejs/plugin-react-swc";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: process.env.NODE_ENV === "development" ? "/" : process.env.VITE_BASE_PATH || "/",
-  optimizeDeps: {
-    entries: ["src/main.tsx", "src/tempobook/**/*"],
-  },
-  plugins: [
-    react(),
-  ],
+  plugins: [react()],
+  // three.js is one big chunk, but it is lazy-loaded with the 3D scenes
+  build: { chunkSizeWarningLimit: 900 },
   resolve: {
-    preserveSymlinks: true,
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  server: {
-    // @ts-ignore
-    allowedHosts: true,
-  }
 });
