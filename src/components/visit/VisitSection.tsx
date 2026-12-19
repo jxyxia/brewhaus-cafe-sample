@@ -58,7 +58,7 @@ export default function VisitSection() {
           <motion.p
             initial={still ? false : { opacity: 0, rotate: -8 }}
             animate={seen ? { opacity: 1, rotate: -3 } : undefined}
-            className="font-hand text-2xl text-pendant"
+            className="mb-3 origin-left font-hand text-2xl text-pendant"
           >
             we'd love to see you
           </motion.p>

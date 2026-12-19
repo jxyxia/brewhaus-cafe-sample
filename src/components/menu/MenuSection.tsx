@@ -1,5 +1,5 @@
-import { forwardRef, useRef, useState, type PointerEvent } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useInView } from "framer-motion";
+import { useRef, useState, type PointerEvent } from "react";
+import { LayoutGroup, motion, useReducedMotion, useInView } from "framer-motion";
 import { Phone } from "lucide-react";
 import { MENU, MENU_CATEGORIES, type MenuItem } from "@/data/menu";
 import { SITE } from "@/data/site";
@@ -55,7 +55,7 @@ function Art({ kind }: { kind: NonNullable<MenuItem["art"]> }) {
   );
 }
 
-const Card = forwardRef<HTMLLIElement, { item: MenuItem; index: number }>(function Card({ item, index }, liRef) {
+function Card({ item, index }: { item: MenuItem; index: number }) {
   const still = useReducedMotion() ?? false;
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0, gx: 50, gy: 50 });
@@ -71,11 +71,9 @@ const Card = forwardRef<HTMLLIElement, { item: MenuItem; index: number }>(functi
 
   return (
     <motion.li
-      ref={liRef}
       layout={!still}
       initial={still ? false : { opacity: 0, y: 30, rotate: rest * 4 }}
       animate={{ opacity: 1, y: 0, rotate: rest * 0.8 }}
-      exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.2 } }}
       transition={{ type: "spring", stiffness: 220, damping: 22, delay: still ? 0 : index * 0.04 }}
       className={item.featured ? "sm:col-span-2" : ""}
       style={{ perspective: 900 }}
@@ -140,7 +138,7 @@ const Card = forwardRef<HTMLLIElement, { item: MenuItem; index: number }>(functi
       </div>
     </motion.li>
   );
-});
+}
 
 export default function MenuSection() {
   const still = useReducedMotion() ?? false;
@@ -212,11 +210,10 @@ export default function MenuSection() {
           </div>
 
           <motion.ul layout={!still} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {items.map((item, i) => (
-                <Card key={item.name} item={item} index={i} />
-              ))}
-            </AnimatePresence>
+            {/* no exit animation: AnimatePresence could get stuck and leave dishes missing after a filter change */}
+            {items.map((item, i) => (
+              <Card key={item.name} item={item} index={i} />
+            ))}
           </motion.ul>
         </LayoutGroup>
 
