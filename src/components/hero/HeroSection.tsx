@@ -120,7 +120,7 @@ export default function HeroSection() {
         <path d="M3 22 C 10 8, 20 4, 30 6" stroke="#17130F" strokeWidth="2" strokeLinecap="round" />
         <path d="M24 2 L 31 6 L 25 11" stroke="#17130F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="whitespace-nowrap">{touch ? "tap the pigeons!" : "wave at the pigeons"}</span>
+      <span className="whitespace-nowrap rounded-md border-2 border-ink bg-white px-2 py-0.5">{touch ? "tap the pigeons!" : "wave at the pigeons"}</span>
     </div>
   );
 
@@ -194,7 +194,7 @@ export default function HeroSection() {
         </div>
 
         {/* 3D street corner */}
-        <div className="relative -mx-5 mt-2 h-[44vh] min-h-[330px] sm:-mx-8 lg:absolute lg:inset-y-0 lg:left-[40%] lg:right-0 lg:m-0 lg:h-auto">
+        <div className="relative -mx-5 mt-2 h-[44vh] min-h-[330px] sm:-mx-8 lg:absolute lg:inset-y-0 lg:left-[40%] lg:right-[min(0px,calc((80rem-100vw)/2))] lg:m-0 lg:h-auto">
           {webgl ? (
             <Suspense fallback={null}>
               <StreetScene
@@ -227,7 +227,7 @@ export default function HeroSection() {
 
         <a
           href="#about"
-          className="absolute bottom-[5.5rem] right-5 z-20 hidden items-center gap-1.5 font-hand text-xl text-ink/70 transition-colors hover:text-ink sm:right-8 lg:flex"
+          className="absolute bottom-[5.5rem] right-5 z-20 hidden items-center gap-1.5 rounded-md border-2 border-ink bg-white px-2.5 py-0.5 font-hand text-xl text-ink transition-colors hover:bg-mural sm:right-8 lg:flex"
         >
           scroll to walk inside
           <ArrowDown className="h-4 w-4 animate-bounce" />
